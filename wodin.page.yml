@@ -1,0 +1,10 @@
+title: "Viral respiratory pathogen: guided tour"
+
+theme:
+  layout: scrolly
+  stickyControls: true
+
+stores:
+  viral:
+    storeType: viral_respiratory
+    endTime: 730

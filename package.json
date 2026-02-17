@@ -1,0 +1,23 @@
+{
+  "name": "wodin-static-tools",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "docgen": "node scripts/wodin-docgen.mjs",
+    "docgen:check": "node scripts/wodin-docgen.mjs --check",
+    "build:wodin:local": "node scripts/wodin-local-build.mjs",
+    "build:wodin:local:nodocker": "WODIN_RUN_DEPENDENCIES=0 node scripts/wodin-local-build.mjs",
+    "build:local": "npm run docgen && npm run build:wodin:local",
+    "dev": "npm run build:local && http-server wodin-builder/app/server/public -p 3000",
+    "format": "prettier -w \"**/*.{js,mjs,json,md,yml,yaml,css,html}\""
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0",
+    "markdown-it": "^14.1.0",
+    "minimist": "^1.2.8"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1",
+    "prettier": "^3.2.5"
+  }
+}

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Viral respiratory pathogen: guided tour</title>
+    <link rel="stylesheet" href="./wodin.css" />
+    <link rel="stylesheet" href="./files/scrolly/scrolly.css" />
+  </head>
+  <body>
+    <div class="scrolly-app" id="top">
+      <div class="scrolly-shell">
+        <nav class="scrolly-nav" aria-label="Sections">
+          <div class="scrolly-title">Viral respiratory pathogen: guided tour</div>
+          <a data-scrolly-nav-link href="#model-overview">Model overview</a>
+<a data-scrolly-nav-link href="#transmission-exploring-r0">Transmission: exploring R₀</a>
+<a data-scrolly-nav-link href="#severity-hospital-admissions-and-deaths">Severity: hospital admissions and deaths</a>
+<a data-scrolly-nav-link href="#non-pharmaceutical-interventions-npis">Non-pharmaceutical interventions (NPIs)</a>
+<a data-scrolly-nav-link href="#sensitivity-analysis">Sensitivity analysis</a>
+        </nav>
+        <main class="scrolly-main" tabindex="0">
+          <section class="scrolly-section" id="model-overview" data-scrolly-section>
+  <div class="scrolly-section-inner">
+    <div class="scrolly-text"><p>This page is a static scrollytelling walkthrough of a viral respiratory pathogen model. Each section below is a self-contained interactive panel driven by its own store instance (e.g. <code>viral_respiratory:1</code>, <code>viral_respiratory:2</code>, etc).</p>
+<p>The model tracks disease progression through the exposed and infectious states, with additional pathways for hospitalisation and death. Outputs shown here include daily infections, hospital admissions and deaths.</p>
+<h3>Interactive Element: Epidemic progression (seeding)</h3>
+<p>The model is seeded via an <strong>importation rate</strong> parameter (<code>A0_importations_per_day</code>). Increase importations to trigger earlier and larger outbreaks.</p>
+<p><img src="./files/media/image2.png" alt=""></p>
+</div>
+    <div class="scrolly-viz"><div class="scrolly-panel"><div class="w-run-graph" data-w-store="viral_respiratory:1" w-visible-vars="daily_infections,daily_hospital_admissions,daily_deaths" w-hide-run-button w-hide-download-button></div></div><div class="scrolly-panel"><div class="w-par-group"><div class="w-par" data-w-store="viral_respiratory:1" w-par="A0_importations_per_day" w-title="Importations per day" w-min="0" w-max="50" w-step="1"></div></div></div></div>
+  </div>
+</section>
+<section class="scrolly-section" id="transmission-exploring-r0" data-scrolly-section>
+  <div class="scrolly-section-inner">
+    <div class="scrolly-text"><p>The basic reproduction number (R₀) controls how quickly transmission grows. Adjust R₀ and see how the epidemic curve changes.</p>
+</div>
+    <div class="scrolly-viz"><div class="scrolly-panel"><div class="w-run-graph" data-w-store="viral_respiratory:2" w-visible-vars="daily_infections" w-hide-run-button w-hide-download-button></div></div><div class="scrolly-panel"><div class="w-par-group"><div class="w-par" data-w-store="viral_respiratory:2" w-par="A1_R0" w-title="R₀" w-min="0" w-max="8" w-step="0.1"></div></div></div></div>
+  </div>
+</section>
+<section class="scrolly-section" id="severity-hospital-admissions-and-deaths" data-scrolly-section>
+  <div class="scrolly-section-inner">
+    <div class="scrolly-text"><p>Severity is driven by age-specific infection fatality rates (IFR). This section exposes IFR parameters and shows downstream impacts on hospital admissions and deaths.</p>
+</div>
+    <div class="scrolly-viz"><div class="scrolly-panel"><div class="w-run-graph" data-w-store="viral_respiratory:3" w-visible-vars="daily_infections,daily_hospital_admissions,daily_deaths" w-hide-run-button w-hide-download-button></div></div><div class="scrolly-panel"><div class="w-par-group"><div class="w-par" data-w-store="viral_respiratory:3" w-par="A1_R0" w-title="R₀" w-min="0" w-max="8" w-step="0.1"></div><div class="w-par" data-w-store="viral_respiratory:3" w-par="A6_IFR_age_under_18" w-title="IFR (under 18)" w-min="0" w-max="0.02" w-step="0.0001"></div><div class="w-par" data-w-store="viral_respiratory:3" w-par="A7_IFR_age_18_65" w-title="IFR (18–65)" w-min="0" w-max="0.05" w-step="0.0001"></div><div class="w-par" data-w-store="viral_respiratory:3" w-par="A8_IFR_age_over_65" w-title="IFR (65+)" w-min="0" w-max="0.2" w-step="0.001"></div></div></div></div>
+  </div>
+</section>
+<section class="scrolly-section" id="non-pharmaceutical-interventions-npis" data-scrolly-section>
+  <div class="scrolly-section-inner">
+    <div class="scrolly-text"><p>NPIs reduce transmission, contacts, and importations after they are introduced. Adjust these controls to explore how interventions reshape epidemic trajectories.</p>
+</div>
+    <div class="scrolly-viz"><div class="scrolly-panel"><div class="w-run-graph" data-w-store="viral_respiratory:4" w-visible-vars="daily_infections,daily_hospital_admissions" w-hide-run-button w-hide-download-button></div></div><div class="scrolly-panel"><div class="w-par-group"><div class="w-par" data-w-store="viral_respiratory:4" w-par="B0_npi_delay_after_first_hospitalisation" w-title="NPI delay (days)" w-min="0" w-max="60" w-step="1"></div><div class="w-par" data-w-store="viral_respiratory:4" w-par="B1_reduction_in_transmission_among_contacts" w-title="Masks / transmission reduction" w-min="0" w-max="1" w-step="0.01"></div><div class="w-par" data-w-store="viral_respiratory:4" w-par="B2a_reduction_in_contacts_under_18" w-title="School contacts reduction" w-min="0" w-max="1" w-step="0.01"></div><div class="w-par" data-w-store="viral_respiratory:4" w-par="B2b_reduction_in_contacts_18_65" w-title="Work contacts reduction" w-min="0" w-max="1" w-step="0.01"></div><div class="w-par" data-w-store="viral_respiratory:4" w-par="B2c_reduction_in_contacts_over_65" w-title="Retired contacts reduction" w-min="0" w-max="1" w-step="0.01"></div><div class="w-par" data-w-store="viral_respiratory:4" w-par="B3a_proportion_isolating_after_symptoms" w-title="Self-isolation after symptoms" w-min="0" w-max="1" w-step="0.01"></div><div class="w-par" data-w-store="viral_respiratory:4" w-par="B4_reduction_in_importations" w-title="Border controls (importations reduction)" w-min="0" w-max="1" w-step="0.01"></div></div></div></div>
+  </div>
+</section>
+<section class="scrolly-section" id="sensitivity-analysis" data-scrolly-section>
+  <div class="scrolly-section-inner">
+    <div class="scrolly-text"><p>Sensitivity analysis explores how uncertainty in key parameters propagates to uncertainty in outputs.</p>
+</div>
+    <div class="scrolly-viz"><div class="scrolly-panel"><div class="w-sens-graph" data-w-store="viral_respiratory:5" w-visible-vars="daily_infections,daily_deaths" w-hide-download-button></div></div><div class="scrolly-panel"><div class="w-par-group"><div class="w-par" data-w-store="viral_respiratory:5" w-par="A1_R0" w-title="R₀" w-min="0" w-max="8" w-step="0.1"></div><div class="w-par" data-w-store="viral_respiratory:5" w-par="B1_reduction_in_transmission_among_contacts" w-title="Masks / transmission reduction" w-min="0" w-max="1" w-step="0.01"></div></div></div></div>
+  </div>
+</section>
+        </main>
+      </div>
+      <a class="scrolly-top" href="#top">Back to top</a>
+    </div>
+    <script type="module" src="./files/scrolly/scrolly.js"></script>
+    <script type="module" src="./wodin.js"></script>
+  </body>
+</html>
